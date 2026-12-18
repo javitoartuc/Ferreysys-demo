@@ -1,0 +1,1115 @@
+<!-- ============================================================
+     FerreySys DEMO · by Cristian Millán
+     Pega TODO este bloque en un "Bloque HTML personalizado" de WordPress
+     o guárdalo como ferreysys-demo.html y súbelo por FTP.
+     ============================================================ -->
+<div id="ferreysys-demo">
+<style>
+#ferreysys-demo{
+  --fs-bg:#171a1f;--fs-panel:#20242b;--fs-panel2:#262c34;--fs-line:#313842;--fs-line2:#3d4552;
+  --fs-txt:#e9ecf1;--fs-mut:#98a2b0;--fs-dim:#6b7684;
+  --fs-amber:#f5a623;--fs-amber2:#ffc95c;--fs-blue:#4da3ff;--fs-green:#3ecf7a;--fs-red:#ff5c5c;
+  --fs-paper:#faf7ef;--fs-ink:#1d2126;--fs-navy:#0e2a4d;--fs-cyan:#22d3e6;
+  font-family:'Barlow','Segoe UI',system-ui,sans-serif;
+  background:var(--fs-bg);color:var(--fs-txt);font-size:14px;
+  position:relative;border-radius:14px;overflow:hidden;
+  height:min(88vh,820px);min-height:560px;
+  display:flex;flex-direction:column;
+  box-shadow:0 18px 50px rgba(0,0,0,.35);
+}
+#ferreysys-demo *{box-sizing:border-box;margin:0;padding:0}
+#ferreysys-demo button{font-family:inherit;cursor:pointer}
+#ferreysys-demo input,#ferreysys-demo select,#ferreysys-demo textarea{
+  font-family:inherit;background:#181c22;border:1px solid var(--fs-line);color:var(--fs-txt);
+  border-radius:7px;padding:8px 10px;font-size:13.5px;outline:none;transition:border .15s,box-shadow .15s}
+#ferreysys-demo input:focus,#ferreysys-demo select:focus,#ferreysys-demo textarea:focus{
+  border-color:var(--fs-amber);box-shadow:0 0 0 3px rgba(245,166,35,.15)}
+#ferreysys-demo label.fs-f{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;
+  letter-spacing:.6px;text-transform:uppercase;color:var(--fs-mut)}
+#ferreysys-demo ::-webkit-scrollbar{width:9px;height:9px}
+#ferreysys-demo ::-webkit-scrollbar-thumb{background:#3a424e;border-radius:9px}
+#ferreysys-demo .fs-btn{border:1px solid var(--fs-line2);border-radius:8px;padding:9px 15px;font-weight:700;
+  font-size:13px;letter-spacing:.3px;display:inline-flex;align-items:center;gap:7px;
+  background:var(--fs-panel2);color:var(--fs-txt);transition:transform .12s,filter .12s}
+#ferreysys-demo .fs-btn:hover{filter:brightness(1.18);transform:translateY(-1px)}
+#ferreysys-demo .fs-btn:active{transform:scale(.96)}
+#ferreysys-demo .fs-btn.pri{background:var(--fs-amber);color:#171308;border:none;box-shadow:0 4px 14px rgba(245,166,35,.28)}
+#ferreysys-demo .fs-btn.grn{background:var(--fs-green);color:#0b2417;border:none}
+#ferreysys-demo .fs-btn.red{background:#3a2626;color:#ff9c9c;border:1px solid #5c3535}
+#ferreysys-demo .fs-btn.sm{padding:5px 9px;font-size:12px}
+#ferreysys-demo .fs-btn.big{padding:14px 22px;font-size:15px}
+#ferreysys-demo .fs-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* Layout */
+#ferreysys-demo .fs-app{display:grid;grid-template-columns:224px 1fr;flex:1;min-height:0}
+#ferreysys-demo aside{background:#14171c;border-right:1px solid #262c34;display:flex;flex-direction:column;overflow:hidden}
+#ferreysys-demo .fs-brand{padding:14px 14px 8px;display:flex;gap:10px;align-items:center}
+#ferreysys-demo .fs-brand .fs-lgbox{width:42px;flex:none;background:#0d1520;border:1px solid #223047;border-radius:9px;padding:5px 4px;display:grid;place-items:center}
+#ferreysys-demo .fs-brand .fs-lgbox svg{width:32px}
+#ferreysys-demo .fs-brand h1{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:22px;letter-spacing:1.5px;line-height:1}
+#ferreysys-demo .fs-brand small{color:var(--fs-cyan);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+#ferreysys-demo .fs-hz{height:7px;background:repeating-linear-gradient(-45deg,var(--fs-amber) 0 10px,#14171c 10px 20px);opacity:.85;margin:2px 0 8px}
+#ferreysys-demo nav{flex:1;overflow-y:auto;padding:0 8px}
+#ferreysys-demo .fs-nvi{display:flex;align-items:center;gap:11px;width:100%;padding:9px 12px;margin:2px 0;background:none;border:none;
+  color:var(--fs-mut);border-radius:8px;font-size:13px;font-weight:600;text-align:left;transition:.15s;border-left:3px solid transparent}
+#ferreysys-demo .fs-nvi svg{width:19px;height:19px;flex:none}
+#ferreysys-demo .fs-nvi:hover{color:var(--fs-txt);background:#1c2128}
+#ferreysys-demo .fs-nvi.on{color:var(--fs-amber2);background:#1e242c;border-left-color:var(--fs-amber)}
+#ferreysys-demo .fs-side-foot{padding:10px 12px;border-top:1px solid #262c34}
+#ferreysys-demo .fs-uchip{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+#ferreysys-demo .fs-av{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#3a4250,#262c34);
+  display:grid;place-items:center;font-weight:800;color:var(--fs-amber2);flex:none}
+#ferreysys-demo main{display:flex;flex-direction:column;overflow:hidden;min-width:0}
+#ferreysys-demo header.fs-tb{height:54px;flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;
+  border-bottom:1px solid #262c34;background:#191d23}
+#ferreysys-demo .fs-vtitle{font-family:'Bebas Neue',Impact,sans-serif;font-size:22px;letter-spacing:1.2px;margin-right:auto;white-space:nowrap}
+#ferreysys-demo .fs-tbr{display:flex;align-items:center;gap:8px}
+#ferreysys-demo .fs-clock{font-family:'JetBrains Mono',Consolas,monospace;font-size:12px;color:var(--fs-mut);text-align:right;line-height:1.35}
+#ferreysys-demo .fs-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.4px}
+#ferreysys-demo .fs-pill .fs-dot{width:7px;height:7px;border-radius:50%}
+#ferreysys-demo .fs-pill.ok{background:rgba(62,207,122,.12);color:var(--fs-green)}
+#ferreysys-demo .fs-pill.ok .fs-dot{background:var(--fs-green);box-shadow:0 0 8px var(--fs-green)}
+#ferreysys-demo .fs-pill.off{background:rgba(255,92,92,.12);color:var(--fs-red)}
+#ferreysys-demo .fs-pill.off .fs-dot{background:var(--fs-red)}
+#ferreysys-demo .fs-badge{background:rgba(77,163,255,.13);color:var(--fs-blue);font-weight:800;padding:3px 9px;border-radius:14px;font-size:12px}
+#ferreysys-demo .fs-view{flex:1;overflow-y:auto;padding:18px}
+#ferreysys-demo .fs-anim{animation:fs-fade .35s cubic-bezier(.2,.7,.3,1) both}
+@keyframes fs-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#ferreysys-demo .fs-card{background:var(--fs-panel);border:1px solid var(--fs-line);border-radius:11px;padding:16px}
+#ferreysys-demo .fs-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ferreysys-demo .fs-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#ferreysys-demo .fs-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#ferreysys-demo .fs-kpi{display:flex;flex-direction:column;gap:2px}
+#ferreysys-demo .fs-kpi .fs-lbl{font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--fs-mut)}
+#ferreysys-demo .fs-kpi .fs-val{font-family:'Bebas Neue',Impact,sans-serif;font-size:32px;letter-spacing:.5px;line-height:1.05}
+#ferreysys-demo table{width:100%;border-collapse:collapse;font-size:13px}
+#ferreysys-demo th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--fs-dim);padding:8px 10px;border-bottom:1px solid var(--fs-line)}
+#ferreysys-demo td{padding:8px 10px;border-bottom:1px solid #272d36}
+#ferreysys-demo tbody tr:hover{background:#252b33}
+#ferreysys-demo td.num,#ferreysys-demo th.num{text-align:right;font-family:'JetBrains Mono',Consolas,monospace;font-size:12.5px}
+#ferreysys-demo .fs-chip{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+#ferreysys-demo .fs-chip.g{background:rgba(62,207,122,.14);color:var(--fs-green)}
+#ferreysys-demo .fs-chip.y{background:rgba(245,166,35,.15);color:var(--fs-amber2)}
+#ferreysys-demo .fs-chip.r{background:rgba(255,92,92,.14);color:var(--fs-red)}
+#ferreysys-demo .fs-chip.b{background:rgba(77,163,255,.14);color:var(--fs-blue)}
+#ferreysys-demo .fs-chip.n{background:#2b323c;color:var(--fs-mut)}
+#ferreysys-demo .fs-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+#ferreysys-demo .fs-toolbar input[type=search]{min-width:180px;flex:1}
+#ferreysys-demo .fs-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#ferreysys-demo .fs-chips button{background:#20252d;border:1px solid var(--fs-line);color:var(--fs-mut);border-radius:20px;padding:6px 14px;font-size:12.5px;font-weight:600;transition:.15s}
+#ferreysys-demo .fs-chips button:hover{color:var(--fs-txt);border-color:var(--fs-line2)}
+#ferreysys-demo .fs-chips button.on{background:var(--fs-amber);color:#171308;border-color:var(--fs-amber);font-weight:800}
+#ferreysys-demo .fs-mut{color:var(--fs-mut)}
+#ferreysys-demo .fs-mono{font-family:'JetBrains Mono',Consolas,monospace}
+#ferreysys-demo .fs-empty{text-align:center;color:var(--fs-dim);padding:26px 12px;font-size:13px}
+
+/* POS */
+#ferreysys-demo .fs-pos-wrap{display:flex;flex-direction:column;gap:12px;height:100%}
+#ferreysys-demo .fs-ticket{background:var(--fs-paper);color:var(--fs-ink);border-radius:11px;display:flex;flex-direction:column;
+  overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4);flex:none;max-height:46vh;min-height:240px}
+#ferreysys-demo .fs-tk-head{padding:10px 14px 8px;border-bottom:1.5px dashed #c9c2b2}
+#ferreysys-demo .fs-tk-head h3{font-family:'Bebas Neue',Impact,sans-serif;font-size:19px;letter-spacing:1px}
+#ferreysys-demo .fs-tk-mid{flex:1;display:flex;flex-direction:column;min-height:0}
+#ferreysys-demo .fs-tk-items{flex:1;overflow-y:auto;padding:6px 10px;min-height:60px}
+#ferreysys-demo .fs-tk-it{display:grid;grid-template-columns:56px 1fr auto auto;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid #e8e2d4;font-size:13px}
+#ferreysys-demo .fs-tk-it b{font-family:'JetBrains Mono',Consolas,monospace;font-size:12px}
+#ferreysys-demo .fs-tk-it .fs-qbtn{width:22px;height:22px;border-radius:6px;border:1px solid #b9b09c;background:#fff;font-weight:800;line-height:1;color:var(--fs-ink)}
+#ferreysys-demo .fs-tk-it .fs-del{border:none;background:none;color:#c0392b;font-size:15px}
+#ferreysys-demo .fs-tk-side{padding:10px 14px 12px;border-top:1.5px dashed #c9c2b2;background:#f3efe3}
+#ferreysys-demo .fs-tk-side .fs-row{display:flex;justify-content:space-between;font-size:12.5px;padding:2px 0;color:#4a4a42}
+#ferreysys-demo .fs-tk-side .fs-tot{font-family:'Bebas Neue',Impact,sans-serif;font-size:28px;letter-spacing:1px;color:var(--fs-ink);display:flex;justify-content:space-between;align-items:baseline}
+@media(min-width:900px){
+  #ferreysys-demo .fs-tk-mid{display:grid;grid-template-columns:1fr 300px;align-items:stretch}
+  #ferreysys-demo .fs-tk-items{border-right:1.5px dashed #c9c2b2}
+  #ferreysys-demo .fs-tk-side{border-top:none;overflow-y:auto}
+}
+#ferreysys-demo .fs-paybtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:6px;margin:6px 0}
+#ferreysys-demo .fs-paybtns button{padding:7px 3px;font-size:10.5px;font-weight:800;border-radius:7px;border:1.5px solid #c9c2b2;background:#fff;color:#5a5a50;transition:.12s}
+#ferreysys-demo .fs-paybtns button.on{background:var(--fs-ink);color:var(--fs-amber2);border-color:var(--fs-ink)}
+#ferreysys-demo .fs-pgrid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;align-content:start;padding:2px}
+#ferreysys-demo .fs-pcard{background:var(--fs-panel);border:1px solid var(--fs-line);border-radius:10px;padding:11px;cursor:pointer;transition:.14s;position:relative;overflow:hidden}
+#ferreysys-demo .fs-pcard:hover{transform:translateY(-3px);border-color:var(--fs-amber);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+#ferreysys-demo .fs-pcard:active{transform:scale(.97)}
+#ferreysys-demo .fs-pcard .fs-nm{font-weight:700;font-size:12.5px;line-height:1.25;min-height:31px}
+#ferreysys-demo .fs-pcard .fs-pr{font-family:'JetBrains Mono',Consolas,monospace;color:var(--fs-amber2);font-weight:700;font-size:14px;margin-top:5px}
+#ferreysys-demo .fs-pcard .fs-st{position:absolute;top:7px;right:7px;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:10px}
+#ferreysys-demo .fs-pcard .fs-cd{font-size:9.5px;color:var(--fs-dim);font-family:'JetBrains Mono',Consolas,monospace}
+
+/* Login demo */
+#ferreysys-demo .fs-login{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:26px;
+  background:radial-gradient(800px 400px at 80% -10%,rgba(245,166,35,.10),transparent 60%),#14171c}
+#ferreysys-demo .fs-login h2{font-family:'Bebas Neue',Impact,sans-serif;font-size:34px;letter-spacing:2px}
+#ferreysys-demo .fs-login h2 span{color:var(--fs-amber)}
+#ferreysys-demo .fs-uchoice{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#ferreysys-demo .fs-uchoice button{display:flex;gap:10px;align-items:center;background:#1b2027;border:1.5px solid var(--fs-line);
+  border-radius:11px;padding:11px 16px;color:var(--fs-txt);transition:.15s;min-width:170px}
+#ferreysys-demo .fs-uchoice button:hover{border-color:var(--fs-amber);transform:translateY(-2px)}
+#ferreysys-demo .fs-uchoice button .fs-av{width:36px;height:36px}
+#ferreysys-demo .fs-demo-note{font-size:12px;color:var(--fs-dim);background:#181c22;border:1px dashed var(--fs-line2);padding:9px 14px;border-radius:8px;text-align:center;max-width:520px;line-height:1.5}
+#ferreysys-demo .fs-demo-note b{color:var(--fs-cyan)}
+
+/* Modal + toasts (dentro del contenedor) */
+#ferreysys-demo .fs-modal-root{position:absolute;inset:0;z-index:60;display:none;place-items:center;background:rgba(10,12,15,.72);backdrop-filter:blur(3px)}
+#ferreysys-demo .fs-modal-root.on{display:grid}
+#ferreysys-demo .fs-modal{background:var(--fs-panel);border:1px solid var(--fs-line2);border-radius:13px;width:min(540px,94%);
+  max-height:88%;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.55);animation:fs-pop .22s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes fs-pop{from{opacity:0;transform:scale(.92) translateY(14px)}}
+#ferreysys-demo .fs-m-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--fs-line);position:sticky;top:0;background:var(--fs-panel);z-index:2}
+#ferreysys-demo .fs-m-head h3{font-family:'Bebas Neue',Impact,sans-serif;font-size:20px;letter-spacing:1px}
+#ferreysys-demo .fs-m-head button{background:none;border:none;color:var(--fs-mut);font-size:19px}
+#ferreysys-demo .fs-m-body{padding:18px}
+#ferreysys-demo .fs-m-foot{padding:12px 18px;border-top:1px solid var(--fs-line);display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:0;background:var(--fs-panel)}
+#ferreysys-demo .fs-toasts{position:absolute;bottom:14px;right:14px;z-index:70;display:flex;flex-direction:column;gap:8px}
+#ferreysys-demo .fs-toast{background:#111419;border:1px solid var(--fs-line2);border-left:4px solid var(--fs-amber);
+  padding:10px 15px;border-radius:9px;font-size:12.5px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.4);
+  animation:fs-tin .3s cubic-bezier(.2,.9,.3,1.2);max-width:320px}
+#ferreysys-demo .fs-toast.ok{border-left-color:var(--fs-green)}
+#ferreysys-demo .fs-toast.err{border-left-color:var(--fs-red)}
+#ferreysys-demo .fs-toast.inf{border-left-color:var(--fs-blue)}
+@keyframes fs-tin{from{opacity:0;transform:translateX(40px)}}
+#ferreysys-demo .fs-banner{background:linear-gradient(90deg,rgba(245,166,35,.16),rgba(34,211,230,.10));
+  border-bottom:1px solid var(--fs-line);padding:6px 16px;font-size:11.5px;color:var(--fs-mut);display:flex;gap:10px;align-items:center;flex:none}
+#ferreysys-demo .fs-banner b{color:var(--fs-amber2)}
+#ferreysys-demo .fs-banner button{margin-left:auto;background:none;border:1px solid var(--fs-line2);color:var(--fs-mut);
+  border-radius:6px;padding:3px 8px;font-size:11px}
+
+@media(max-width:820px){
+  #ferreysys-demo .fs-app{grid-template-columns:58px 1fr}
+  #ferreysys-demo .fs-nvi span,#ferreysys-demo .fs-brand h1,#ferreysys-demo .fs-brand small{display:none}
+  #ferreysys-demo .fs-grid4{grid-template-columns:1fr 1fr}
+  #ferreysys-demo .fs-grid2,#ferreysys-demo .fs-grid3{grid-template-columns:1fr}
+  #ferreysys-demo .fs-clock{display:none}
+  #ferreysys-demo .fs-view{padding:12px}
+  #ferreysys-demo .fs-pgrid{grid-template-columns:repeat(auto-fill,minmax(115px,1fr))}
+}
+</style>
+
+<div id="fs-root"></div>
+<div class="fs-modal-root" id="fs-modal-root"></div>
+<div class="fs-toasts" id="fs-toasts"></div>
+</div>
+
+<script>
+/* ============================================================
+   FerreySys DEMO · by Cristian Millán · demo autocontenida
+   Datos en memoria (se reinician al recargar).
+   ============================================================ */
+(function(){
+"use strict";
+const $=s=>document.querySelector('#ferreysys-demo '+s);
+const $$=s=>[...document.querySelectorAll('#ferreysys-demo '+s)];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=x=>{x=String(x??'').trim();if(!x)return 0;if(x.includes(','))x=x.replace(/\./g,'').replace(',','.');return parseFloat(x)||0};
+const roundTo=(x,st)=>{st=+st;if(!st)return Number(x.toFixed(2));return Number((Math.round(x/st)*st).toFixed(2));};
+const fD=ts=>new Date(ts).toLocaleDateString('es',{day:'2-digit',month:'2-digit',year:'2-digit'});
+const fDT=ts=>new Date(ts).toLocaleString('es',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const M=n=>DB.cfg.currency+' '+Number(n||0).toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+const isToday=ts=>{const d=new Date(ts),n=new Date();return d.getDate()===n.getDate()&&d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();};
+
+/* ---------- DB en memoria ---------- */
+const DB={cfg:{shopName:'Ferretería El Tornillo',doc:'RUC 099000111222',addr:'Av. Principal 123 y Calle 2',
+  phone:'099 000 1122',footer:'¡Gracias por su compra!',currency:'$',iva:10,saleNum:1},
+  users:[
+    {username:'admin',name:'Administrador',role:'admin'},
+    {username:'maria',name:'María Solano',role:'vendedor'},
+    {username:'pedro',name:'Pedro Gil',role:'cajero'},
+    {username:'bodega',name:'Carlos Bodega',role:'bodega'}
+  ],
+  products:[],customers:[],sales:[],debts:[],cashMov:[],outbox:[],session:null,lastBackup:null};
+
+const S={user:null,view:'pos',cart:[],cartCust:'',payMethod:'efectivo',posProds:[],cats:[]};
+
+const ROLNAMES={admin:'Administrador',vendedor:'Vendedor',cajero:'Cajero',bodega:'Bodega'};
+const VIEWS={
+  pos:['Punto de Venta','cart'],inv:['Inventario','box'],prices:['Ajuste de Precios','tagup'],
+  calc:['Calculadora de Precio','calc'],cat:['Catálogo','tag'],cli:['Clientes','users'],
+  fiado:['Fiado / CxC','wallet'],cash:['Caja / Finanzas','cash'],rep:['Reportes','chart'],
+  lab:['Etiquetas','barcode'],sync:['Sincronización','cloud']
+};
+const ROLEPERMS={
+  admin:Object.keys(VIEWS),
+  vendedor:['pos','cat','cli','fiado','calc'],
+  cajero:['pos','cat','cli','cash','rep','fiado'],
+  bodega:['inv','cat','lab','rep','prices','calc']
+};
+const can=v=>S.user&&(S.user.role==='admin'||(ROLEPERMS[S.user.role]||[]).includes(v));
+
+/* ---------- Iconos ---------- */
+const ICONS={
+  cart:'<circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.5 12h10L21 8H7"/>',
+  box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 8.3L12 13l8.7-4.7M12 13v8"/>',
+  tag:'<path d="M20 12l-8 8-9-9V4h7l10 8z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
+  tagup:'<path d="M20 12l-8 8-9-9V4h7l10 8z"/><path d="M9.5 12.5l2.5-2.5 2.5 2.5M12 10v6"/>',
+  users:'<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16 15.4c2.6.3 4.6 1.8 5.4 4.6"/>',
+  wallet:'<path d="M4 7a2 2 0 0 1 2-2h11v4"/><rect x="3" y="7" width="18" height="12" rx="2"/><circle cx="16.5" cy="13" r="1.4"/>',
+  cash:'<rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.7"/><path d="M6 10v.01M18 14v.01"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>',
+  barcode:'<path d="M4 6v12M8 6v12M11 6v12M14 6v12M18 6v12M20 6v12" stroke-width="2"/>',
+  cloud:'<path d="M7 18a4.2 4.2 0 0 1-.6-8.4A5.6 5.6 0 0 1 17.3 8.5 4 4 0 0 1 17 18H7z"/><path d="M12 12v6M9.5 15.5L12 18l2.5-2.5"/>'
+};
+const ic=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[n]||'')+'</svg>';
+const logoSVG=(a,b)=>'<svg viewBox="0 0 100 64"><path d="M50 15 L30 4 L10 15 L10 49 L30 60 L50 49" fill="none" stroke="'+a+'" stroke-width="10"/><path d="M58 58 L58 24 L72 38 L86 24 L86 30 M86 38 L86 58" fill="none" stroke="'+a+'" stroke-width="9"/><polygon points="86,8 95,4 95,18 86,22" fill="'+b+'"/></svg>';
+
+/* ---------- Semilla demo ---------- */
+function seed(){
+ const P=[
+  ['HR-001','7701001000011','Martillo uña 16oz','Herramientas',5.2,9.5,24,6],
+  ['HR-002','7701001000028','Destornillador Phillips #2','Herramientas',1.4,3.2,48,10],
+  ['HR-003','7701001000035','Taladro percutor 650W','Herramientas',38,69.9,7,2],
+  ['HR-004','7701001000042','Llave inglesa 10"','Herramientas',6.1,11.8,15,4],
+  ['HR-005','7701001000059','Alicate universal 8"','Herramientas',4.3,8.4,19,5],
+  ['HR-006','7701001000066','Sierra de mano 12"','Herramientas',3.8,7.5,11,3],
+  ['CN-001','7701002000012','Cemento gris 50kg','Construcción',6.8,8.9,60,15],
+  ['CN-002','7701002000029','Cal hidratada 25kg','Construcción',3.1,5.2,32,8],
+  ['CN-003','7701002000036','Arena fina (m3)','Construcción',14,22,10,2],
+  ['CN-004','7701002000043','Ladrillo común (centena)','Construcción',38,55,14,4],
+  ['EL-001','7701003000013','Cable THW calibre 12 (m)','Electricidad',0.35,0.75,250,50],
+  ['EL-002','7701003000020','Foco LED 9W E27','Electricidad',0.9,2.1,80,20],
+  ['EL-003','7701003000037','Interruptor simple','Electricidad',0.8,1.9,44,12],
+  ['EL-004','7701003000044','Cinta aislante negra','Electricidad',0.55,1.3,66,15],
+  ['PL-001','7701004000014','Tubo PVC 1/2" x 3m','Plomería',1.1,2.4,40,10],
+  ['PL-002','7701004000021','Codo PVC 1/2"','Plomería',0.18,0.45,120,30],
+  ['PL-003','7701004000038','Llave de paso 1/2"','Plomería',1.9,3.9,22,6],
+  ['PI-001','7701005000015','Pintura látex blanca 1L','Pintura',3.2,6.5,18,5],
+  ['PI-002','7701005000022','Brocha 3"','Pintura',1.2,2.6,28,8],
+  ['PI-003','7701005000039','Lija al agua #120','Pintura',0.3,0.7,95,25],
+  ['SE-001','7701006000016','Candado hierro 50mm','Seguridad',3.4,6.8,16,4],
+  ['SE-002','7701006000023','Guantes de carnaza','Seguridad',1.6,3.4,30,8],
+  ['CO-001','7701007000017','Tornillo drywall 8x1" (centena)','Consumibles',1.1,2.3,55,12],
+  ['CO-002','7701007000024','Clavo 2" (kg)','Consumibles',1.3,2.5,26,6],
+  ['CO-003','7701007000031','Pegamento PVC 250ml','Consumibles',1.7,3.6,21,6]
+ ];
+ DB.products=P.map(p=>({id:uid(),code:p[0],barcode:p[1],name:p[2],cat:p[3],cost:p[4],price:p[5],stock:p[6],min:p[7],
+   movements:[{ts:Date.now(),type:'entrada',qty:p[6],reason:'Inventario inicial',user:'demo'}],createdAt:Date.now()}));
+ DB.customers=[
+  {id:'c1',name:'Cliente Final',doc:'',phone:'',email:'',disc:0,notes:''},
+  {id:'c2',name:'Constructora Del Valle',doc:'RUC 09923411',phone:'099 555 1122',email:'compras@delvalle.com',disc:8,notes:'Pago a 15 días'},
+  {id:'c3',name:'Ferretería El Clavo (mayorista)',doc:'RUC 0998877',phone:'098 222 8899',email:'',disc:5,notes:''},
+  {id:'c4',name:'Juan Pérez Maestro de Obra',doc:'CI 0911223344',phone:'097 000 3311',email:'',disc:3,notes:''}
+ ];
+ // ventas demo de los últimos 7 días
+ const methods=['efectivo','efectivo','efectivo','tarjeta','transferencia'];
+ let n=1;
+ for(let d=7;d>=1;d--){
+  const day=new Date(Date.now()-d*864e5);
+  const count=2+Math.floor(Math.random()*4);
+  for(let i=0;i<count;i++){
+   const items=[];const k=1+Math.floor(Math.random()*3);
+   for(let j=0;j<k;j++){
+    const p=DB.products[Math.floor(Math.random()*DB.products.length)];
+    const q=1+Math.floor(Math.random()*3);
+    items.push({pid:p.id,name:p.name,code:p.code,qty:q,price:p.price,cost:p.cost});
+   }
+   const sub=items.reduce((a,x)=>a+x.qty*x.price,0);const iva=sub*DB.cfg.iva/100;
+   DB.sales.push({id:uid(),num:'F-'+String(n++).padStart(5,'0'),
+    ts:day.getTime()+9*36e5+Math.floor(Math.random()*8*36e5),
+    customerId:'c1',customerName:'Cliente Final',items,subtotal:sub,discount:0,discountPct:0,iva,total:sub+iva,
+    method:methods[Math.floor(Math.random()*methods.length)],user:'maria'});
+  }
+ }
+ DB.cfg.saleNum=n;
+}
+
+/* ---------- Utilidades UI ---------- */
+function toast(msg,type='ok'){
+ const t=document.createElement('div');t.className='fs-toast '+type;t.innerHTML=msg;
+ $('#fs-toasts').appendChild(t);
+ setTimeout(()=>{t.style.opacity=0;t.style.transition='.4s';setTimeout(()=>t.remove(),400)},3200);
+}
+function modal(title,body,foot=''){
+ const r=$('#fs-modal-root');
+ r.innerHTML='<div class="fs-modal"><div class="fs-m-head"><h3>'+title+'</h3><button data-close>✕</button></div><div class="fs-m-body">'+body+'</div>'+(foot?'<div class="fs-m-foot">'+foot+'</div>':'')+'</div>';
+ r.classList.add('on');
+}
+function closeModal(){$('#fs-modal-root').classList.remove('on');$('#fs-modal-root').innerHTML='';}
+$('#fs-modal-root').addEventListener('click',e=>{
+ if(e.target.id==='fs-modal-root'||e.target.hasAttribute('data-close'))closeModal();
+});
+function track(ent,op,txt){DB.outbox.push({id:uid(),ts:Date.now(),ent,op,txt});updateBadge();}
+function updateBadge(){const b=$('#fs-badge');if(b){b.textContent='⇅ '+DB.outbox.length;}}
+
+/* ---------- Login demo ---------- */
+function renderLogin(){
+ $('#fs-root').innerHTML='<div class="fs-login">'+
+  '<div style="display:flex;gap:14px;align-items:center">'+
+   '<div style="width:64px;background:#0d1520;border:1px solid #223047;border-radius:12px;padding:8px 6px">'+logoSVG('#e9ecf1','#22d3e6')+'</div>'+
+   '<div><h2>FERREY<span>SYS</span></h2><div class="fs-mut" style="font-size:12px;letter-spacing:1px">DEMO INTERACTIVA · by Cristian Millán</div></div>'+
+  '</div>'+
+  '<div class="fs-demo-note">👋 <b>Modo demostración</b>: elige un perfil y prueba todas las funciones. Los datos son de ejemplo y se reinician al recargar la página.</div>'+
+  '<div class="fs-uchoice">'+
+   DB.users.map(u=>'<button data-u="'+u.username+'"><div class="fs-av">'+esc(u.name[0])+'</div>'+
+    '<div style="text-align:left"><b style="font-size:13px">'+esc(u.name)+'</b><div class="fs-mut" style="font-size:11px">'+ROLNAMES[u.role]+'</div></div></button>').join('')+
+  '</div>'+
+ '</div>';
+ $('#fs-root').querySelector('.fs-uchoice').onclick=e=>{
+  const b=e.target.closest('[data-u]');if(!b)return;
+  const u=DB.users.find(x=>x.username===b.dataset.u);if(!u)return;
+  S.user=u;toast('Bienvenido, <b>'+esc(u.name)+'</b>');
+  renderApp();
+ };
+}
+
+/* ---------- App shell ---------- */
+function renderApp(){
+ $('#fs-root').innerHTML=
+  '<div class="fs-banner">🧪 <b>MODO DEMO</b> · Datos de ejemplo · <span class="fs-mut">Creador: Cristian Millán — Ingeniería · Administración · A.I.</span>'+
+   '<button id="fs-reset">⟲ Reiniciar demo</button></div>'+
+  '<div class="fs-app">'+
+   '<aside>'+
+    '<div class="fs-brand"><div class="fs-lgbox">'+logoSVG('#e9ecf1','#22d3e6')+'</div>'+
+     '<div><h1>FERREYSYS</h1><small>by Cristian Millán</small></div></div>'+
+    '<div class="fs-hz"></div>'+
+    '<nav id="fs-nav"></nav>'+
+    '<div class="fs-side-foot">'+
+     '<div class="fs-uchip"><div class="fs-av" id="fs-uav">'+esc(S.user.name[0])+'</div>'+
+      '<div><b style="font-size:12.5px">'+esc(S.user.name)+'</b><div class="fs-mut" style="font-size:11px">'+ROLNAMES[S.user.role]+'</div></div></div>'+
+     '<button class="fs-btn red sm" id="fs-logout" style="width:100%;justify-content:center">⏻ Cambiar de perfil</button>'+
+    '</div>'+
+   '</aside>'+
+   '<main>'+
+    '<header class="fs-tb">'+
+     '<div class="fs-vtitle" id="fs-vtitle">PUNTO DE VENTA</div>'+
+     '<div class="fs-tbr">'+
+      '<div class="fs-clock" id="fs-clock"></div>'+
+      '<span class="fs-pill" id="fs-netpill"><span class="fs-dot"></span><span id="fs-nettxt">Online</span></span>'+
+      '<span class="fs-badge" id="fs-badge">⇅ 0</span>'+
+     '</div>'+
+    '</header>'+
+    '<div class="fs-view" id="fs-view"></div>'+
+   '</main>'+
+  '</div>';
+ buildNav();
+ go(can('pos')?'pos':ROLEPERMS[S.user.role][0]);
+ $('#fs-logout').onclick=()=>{S.user=null;S.cart=[];renderLogin();};
+ $('#fs-reset').onclick=()=>{
+  if(!confirm('¿Reiniciar la demo? Se perderán los cambios de esta sesión.'))return;
+  location.reload();
+ };
+ $('#fs-netpill').className='fs-pill '+(navigator.onLine?'ok':'off');
+ $('#fs-nettxt').textContent=navigator.onLine?'Online':'OFFLINE';
+ setInterval(()=>{const c=$('#fs-clock');if(c){const n=new Date();
+  c.innerHTML=n.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+
+   '<br><span style="font-size:10px">'+n.toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short'})+'</span>';}},1000);
+ updateBadge();
+}
+function buildNav(){
+ $('#fs-nav').innerHTML=Object.entries(VIEWS).filter(([k])=>can(k))
+  .map(([k,v])=>'<button class="fs-nvi '+(S.view===k?'on':'')+'" data-go="'+k+'">'+ic(v[1])+'<span>'+v[0]+'</span></button>').join('');
+ $('#fs-nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);};
+}
+function go(v){
+ if(!can(v)){toast('🔒 No tienes permiso para este módulo','err');return;}
+ S.view=v;buildNav();$('#fs-vtitle').textContent=VIEWS[v][0].toUpperCase();
+ (RENDER[v]||RENDER.pos)();
+}
+
+/* ============ POS ============ */
+function renderPOS(){
+ const prods=DB.products;const custs=DB.customers;
+ S.posProds=prods;S.cats=[...new Set(prods.map(p=>p.cat))];
+ if(!S.cartCust)S.cartCust=custs[0].id;
+ $('#fs-view').innerHTML='<div class="fs-anim fs-pos-wrap">'+
+  '<div class="fs-ticket">'+
+   '<div class="fs-tk-head">'+
+    '<div style="display:flex;justify-content:space-between;align-items:center"><h3>🧾 TICKET DE VENTA</h3><span class="fs-mono" style="font-size:11px;color:#8a8375" id="fs-tknum">—</span></div>'+
+    '<select id="fs-cust" style="margin-top:6px;width:100%;background:#fff;color:#333;border-color:#c9c2b2">'+
+     custs.map(c=>'<option value="'+c.id+'" '+(c.id===S.cartCust?'selected':'')+'>'+esc(c.name)+(c.disc?' · desc '+c.disc+'%':'')+'</option>').join('')+
+    '</select>'+
+   '</div>'+
+   '<div class="fs-tk-mid">'+
+    '<div class="fs-tk-items" id="fs-tkitems"></div>'+
+    '<div class="fs-tk-side">'+
+     '<div class="fs-paybtns" id="fs-paybtns"></div>'+
+     '<div id="fs-recv-row" style="display:flex;gap:6px;align-items:center;margin-bottom:6px">'+
+      '<label style="font-size:10.5px;font-weight:800;color:#6b675c">RECIBIDO</label>'+
+      '<input id="fs-recv" type="text" inputmode="decimal" style="flex:1;background:#fff;color:#222;border-color:#c9c2b2;font-family:monospace;text-align:right">'+
+     '</div>'+
+     '<div id="fs-tktotals"></div>'+
+     '<div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:8px">'+
+      '<button class="fs-btn" id="fs-clear" style="background:#e6e0d0;color:#4a4638;justify-content:center">✕ Vaciar</button>'+
+      '<button class="fs-btn pri big" id="fs-cobrar" style="justify-content:center;padding:10px">💰 COBRAR</button>'+
+     '</div>'+
+    '</div>'+
+   '</div>'+
+  '</div>'+
+  '<div style="flex:1;min-height:0;display:flex;flex-direction:column">'+
+   '<div class="fs-toolbar" style="margin-bottom:8px">'+
+    '<input type="search" id="fs-search" placeholder="🔎 Buscar o escanear código…" style="flex:1;font-size:14px;padding:10px 13px">'+
+   '</div>'+
+   '<div class="fs-chips" id="fs-cats"><button class="on" data-c="">Todas</button>'+
+    S.cats.map(c=>'<button data-c="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'+
+   '<div class="fs-pgrid" id="fs-grid"></div>'+
+  '</div>'+
+ '</div>';
+ paintGrid();
+ $('#fs-search').oninput=paintGrid;
+ $('#fs-search').onkeydown=e=>{
+  if(e.key!=='Enter')return;
+  const v=e.target.value.trim().toLowerCase();if(!v)return;
+  const p=DB.products.find(x=>x.barcode===v||(x.code||'').toLowerCase()===v)||
+   DB.products.filter(x=>(x.name+' '+(x.code||'')).toLowerCase().includes(v))[0];
+  if(p){addToCart(p);e.target.value='';paintGrid();}
+  else toast('Producto no encontrado','err');
+ };
+ $('#fs-cats').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;
+  $$('#fs-cats button').forEach(x=>x.classList.remove('on'));b.classList.add('on');paintGrid();};
+ $('#fs-grid').onclick=e=>{const c=e.target.closest('[data-pid]');if(!c)return;
+  addToCart(DB.products.find(x=>x.id===c.dataset.pid));};
+ $('#fs-cust').onchange=()=>{S.cartCust=$('#fs-cust').value;renderTicket();};
+ $('#fs-recv').oninput=paintTotals;
+ $('#fs-clear').onclick=()=>{S.cart=[];renderTicket();};
+ $('#fs-cobrar').onclick=cobrar;
+ paintPayBtns();
+ renderTicket();
+}
+function paintGrid(){
+ const onChip=$('#fs-cats .on');const cat=onChip?onChip.dataset.c:'';
+ const q=($('#fs-search')?$('#fs-search').value:'').trim().toLowerCase();
+ let list=DB.products.filter(p=>(!cat||p.cat===cat)&&(!q||(p.name+' '+(p.code||'')+' '+(p.barcode||'')).toLowerCase().includes(q)));
+ list=q?list.slice(0,24):list.slice(0,12);
+ $('#fs-grid').innerHTML=list.map(p=>{
+  const stc=p.stock<=0?'r':p.stock<=p.min?'y':'g';
+  return '<div class="fs-pcard" data-pid="'+p.id+'">'+
+   '<span class="fs-st fs-chip '+stc+'">'+(p.stock<=0?'AGOTADO':p.stock+' u.')+'</span>'+
+   '<div class="fs-nm">'+esc(p.name)+'</div>'+
+   '<div class="fs-cd">'+esc(p.code||'')+' · '+esc(p.cat)+'</div>'+
+   '<div class="fs-pr">'+M(p.price)+'</div></div>';
+ }).join('')||'<p class="fs-mut">Sin resultados…</p>';
+}
+function paintPayBtns(){
+ const ms=[['efectivo','💵 Efectivo'],['tarjeta','💳 Tarjeta'],['transferencia','🏦 Transf.'],['fiado','📒 Fiado']];
+ const pb=$('#fs-paybtns');if(!pb)return;
+ pb.innerHTML=ms.map(m=>'<button class="'+(S.payMethod===m[0]?'on':'')+'" data-pm="'+m[0]+'">'+m[1]+'</button>').join('');
+ pb.onclick=e=>{const b=e.target.closest('[data-pm]');if(b){S.payMethod=b.dataset.pm;paintPayBtns();paintTotals();}};
+ const rr=$('#fs-recv-row');if(rr)rr.style.display=S.payMethod==='efectivo'?'flex':'none';
+}
+function addToCart(p){
+ if(!p)return;
+ if(p.stock<=0){toast('⚠ <b>'+esc(p.name)+'</b> sin stock','err');return;}
+ const it=S.cart.find(x=>x.pid===p.id);
+ if(it){if(it.qty+1>p.stock){toast('Stock insuficiente (quedan '+p.stock+')','err');return;}it.qty++;}
+ else S.cart.push({pid:p.id,name:p.name,code:p.code,price:p.price,cost:p.cost,qty:1});
+ renderTicket();
+}
+function totals(){
+ const sub=S.cart.reduce((a,x)=>a+x.qty*x.price,0);
+ const cust=DB.customers.find(c=>c.id===S.cartCust);
+ const discPct=cust?cust.disc||0:0;
+ const disc=sub*discPct/100;
+ const base=sub-disc;const iva=base*DB.cfg.iva/100;
+ return{sub,disc,discPct,iva,total:base+iva};
+}
+function renderTicket(){
+ const box=$('#fs-tkitems');if(!box)return;
+ box.innerHTML=S.cart.length?S.cart.map((x,i)=>
+  '<div class="fs-tk-it">'+
+   '<div style="display:flex;gap:4px;align-items:center">'+
+    '<button class="fs-qbtn" data-q="-" data-i="'+i+'">−</button>'+
+    '<b style="min-width:16px;text-align:center">'+x.qty+'</b>'+
+    '<button class="fs-qbtn" data-q="+" data-i="'+i+'">+</button></div>'+
+   '<div><b style="color:#333">'+esc(x.name)+'</b><div style="font-size:10px;color:#96907f">'+M(x.price)+' c/u</div></div>'+
+   '<b>'+M(x.qty*x.price)+'</b>'+
+   '<button class="fs-del" data-del="'+i+'">✕</button></div>').join('')
+  :'<div style="text-align:center;color:#b3ac99;padding:18px 10px;font-size:13px">🛒 Carrito vacío<br><span style="font-size:11px">Toca un producto de abajo</span></div>';
+ box.onclick=e=>{
+  const q=e.target.closest('[data-q]'),d=e.target.closest('[data-del]');
+  if(q){
+   const i=+q.dataset.i;const it=S.cart[i];
+   if(q.dataset.q==='+'){const real=DB.products.find(x=>x.id===it.pid);
+    if(real&&it.qty+1>real.stock){toast('Stock insuficiente','err');return;}
+    it.qty++;}
+   else{it.qty--;if(it.qty<=0)S.cart.splice(i,1);}
+   renderTicket();
+  }
+  if(d){S.cart.splice(+d.dataset.del,1);renderTicket();}
+ };
+ const tn=$('#fs-tknum');if(tn)tn.textContent='N° F-'+String(DB.cfg.saleNum).padStart(5,'0');
+ paintTotals();
+}
+function paintTotals(){
+ const t=totals();const r=$('#fs-tktotals');if(!r)return;
+ const rv=$('#fs-recv');const recv=rv?num(rv.value):0;const ch=recv-t.total;
+ r.innerHTML=
+  '<div class="fs-row"><span>SUBTOTAL</span><b class="fs-mono">'+M(t.sub)+'</b></div>'+
+  (t.disc?'<div class="fs-row"><span>DESC. ('+t.discPct+'%)</span><b class="fs-mono" style="color:#c0392b">−'+M(t.disc)+'</b></div>':'')+
+  '<div class="fs-row"><span>IVA '+DB.cfg.iva+'%</span><b class="fs-mono">'+M(t.iva)+'</b></div>'+
+  '<div class="fs-tot"><span>TOTAL</span><span>'+M(t.total)+'</span></div>'+
+  (S.payMethod==='efectivo'?'<div class="fs-row" style="margin-top:4px"><span>CAMBIO</span><b class="fs-mono" style="color:'+(ch<0?'#c0392b':'#1e7a45')+';font-size:14px">'+(ch<0?'Falta '+M(-ch):M(ch))+'</b></div>':'')+
+  (S.payMethod==='fiado'?'<div class="fs-row" style="margin-top:4px"><span>📒 Se registrará como</span><b style="color:#8a5a00">CUENTA POR COBRAR</b></div>':'');
+}
+function cobrar(){
+ if(!S.cart.length){toast('El carrito está vacío','inf');return;}
+ const cust=DB.customers.find(c=>c.id===S.cartCust);
+ if(S.payMethod==='fiado'&&(!cust||cust.id==='c1')){toast('📒 El FIADO requiere un cliente identificado','err');return;}
+ const t=totals();
+ if(S.payMethod==='efectivo'){
+  const recv=num($('#fs-recv').value);
+  if(recv<t.total){toast('💵 Monto recibido insuficiente','err');return;}
+ }
+ for(const it of S.cart){
+  const p=DB.products.find(x=>x.id===it.pid);
+  if(p&&p.stock<it.qty){toast('Stock insuficiente de '+esc(p.name),'err');return;}
+ }
+ const numV='F-'+String(DB.cfg.saleNum).padStart(5,'0');
+ const sale={id:uid(),num:numV,ts:Date.now(),customerId:cust.id,customerName:cust.name,
+  items:S.cart.map(x=>({...x})),subtotal:t.sub,discount:t.disc,discountPct:t.discPct,iva:t.iva,total:t.total,
+  method:S.payMethod,user:S.user.username};
+ for(const it of S.cart){
+  const p=DB.products.find(x=>x.id===it.pid);
+  p.stock-=it.qty;
+  p.movements.push({ts:Date.now(),type:'salida',qty:it.qty,reason:'Venta '+numV,user:S.user.username});
+ }
+ DB.sales.push(sale);DB.cfg.saleNum++;
+ if(S.payMethod==='fiado'){
+  DB.debts.push({id:uid(),ts:Date.now(),customerId:cust.id,customerName:cust.name,saleRef:numV,
+   total:t.total,paid:0,abonos:[],notes:'Venta a crédito',user:S.user.username});
+  track('debts','alta','Fiado '+numV+' a '+cust.name);
+ }else{
+  DB.cashMov.push({id:uid(),ts:Date.now(),type:'ingreso',
+   concept:'Venta '+numV+(S.payMethod==='efectivo'?'':' ('+S.payMethod+')'),
+   method:S.payMethod==='efectivo'?'caja':'banco',amount:t.total,ref:sale.id,user:S.user.username});
+ }
+ track('sales','venta','Venta '+numV+' por '+M(t.total));
+ const recv=num($('#fs-recv').value);
+ S.cart=[];renderTicket();
+ modal('✅ VENTA REGISTRADA',
+  '<div style="text-align:center;padding:6px 0">'+
+   '<div style="font-family:\'Bebas Neue\',Impact,sans-serif;font-size:40px;letter-spacing:1px">'+numV+'</div>'+
+   '<div style="font-family:\'Bebas Neue\',Impact,sans-serif;font-size:46px;color:var(--fs-amber)">'+M(t.total)+'</div>'+
+   (S.payMethod==='efectivo'?'<div class="fs-mut">Recibido '+M(recv)+' · <b style="color:var(--fs-green)">Cambio '+M(Math.max(0,recv-t.total))+'</b></div>':
+    S.payMethod==='fiado'?'<div class="fs-mut">📒 Registrado como cuenta por cobrar</div>':'<div class="fs-mut">Pagado con '+S.payMethod+'</div>')+
+  '</div>',
+  '<button class="fs-btn" data-close>Sin ticket</button><button class="fs-btn pri" id="fs-printtk">🖨 Imprimir ticket</button><button class="fs-btn grn" data-close>➜ Nueva venta</button>');
+ $('#fs-printtk').onclick=()=>printTicket(sale);
+}
+function printTicket(s){
+ const html='<div style="font-family:\'Courier New\',monospace;width:'+(290)+'px;margin:0 auto;color:#000">'+
+  '<div style="text-align:center;font-weight:800;font-size:15px">'+esc(DB.cfg.shopName)+'</div>'+
+  '<div style="text-align:center;font-size:11px">'+esc(DB.cfg.doc)+'<br>'+esc(DB.cfg.addr)+'<br>Tel: '+esc(DB.cfg.phone)+'</div>'+
+  '<hr style="border:none;border-top:1px dashed #000">'+
+  '<div style="font-size:11px">Ticket: <b>'+s.num+'</b><br>Fecha: '+fDT(s.ts)+'<br>Cajero: '+esc(s.user)+'<br>Cliente: '+esc(s.customerName)+'</div>'+
+  '<hr style="border:none;border-top:1px dashed #000">'+
+  '<table style="width:100%;font-size:11px">'+s.items.map(i=>'<tr><td>'+i.qty+' x '+esc(i.name).slice(0,24)+'</td><td style="text-align:right">'+(i.qty*i.price).toFixed(2)+'</td></tr>').join('')+'</table>'+
+  '<hr style="border:none;border-top:1px dashed #000">'+
+  '<table style="width:100%;font-size:11px">'+
+   '<tr><td>Subtotal</td><td style="text-align:right">'+s.subtotal.toFixed(2)+'</td></tr>'+
+   (s.discount?'<tr><td>Descuento</td><td style="text-align:right">-'+s.discount.toFixed(2)+'</td></tr>':'')+
+   '<tr><td>IVA '+DB.cfg.iva+'%</td><td style="text-align:right">'+s.iva.toFixed(2)+'</td></tr>'+
+   '<tr style="font-weight:800;font-size:14px"><td>TOTAL</td><td style="text-align:right">'+DB.cfg.currency+' '+s.total.toFixed(2)+'</td></tr>'+
+  '</table><hr style="border:none;border-top:1px dashed #000">'+
+  '<div style="text-align:center;font-size:11px">Pago: '+s.method.toUpperCase()+'</div>'+
+  '<div style="text-align:center;font-weight:800;font-size:12px;margin-top:4px">'+esc(DB.cfg.footer)+'</div>'+
+  '<div style="text-align:center;font-size:9px;margin-top:4px">FerreySys · Creador: Cristian Millán</div></div>';
+ const w=window.open('','_blank','width=420,height=640');
+ if(!w){toast('Permite ventanas emergentes para imprimir','err');return;}
+ w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Ticket '+s.num+'</title></head><body style="margin:8px">'+html+'</body></html>');
+ w.document.close();
+ w.focus();setTimeout(()=>{try{w.print();}catch(e){}},300);
+}
+
+/* ============ INVENTARIO ============ */
+let invQ='',invCat='';
+function renderInv(){
+ const prods=DB.products;S.cats=[...new Set(prods.map(p=>p.cat))];
+ const low=prods.filter(p=>p.stock<=p.min).length;
+ $('#fs-view').innerHTML='<div class="fs-anim">'+
+  '<div class="fs-grid4" style="margin-bottom:14px">'+
+   '<div class="fs-card fs-kpi"><span class="fs-lbl">Productos</span><span class="fs-val">'+prods.length+'</span></div>'+
+   '<div class="fs-card fs-kpi"><span class="fs-lbl">Valor inventario</span><span class="fs-val" style="color:var(--fs-amber2)">'+M(prods.reduce((a,p)=>a+p.cost*p.stock,0))+'</span></div>'+
+   '<div class="fs-card fs-kpi"><span class="fs-lbl">Unidades</span><span class="fs-val">'+prods.reduce((a,p)=>a+p.stock,0)+'</span></div>'+
+   '<div class="fs-card fs-kpi"><span class="fs-lbl">⚠ Bajo stock</span><span class="fs-val" style="color:'+(low?'var(--fs-red)':'var(--fs-green)')+'">'+low+'</span></div>'+
+  '</div>'+
+  '<div class="fs-card">'+
+   '<div class="fs-toolbar">'+
+    '<input type="search" id="fs-invq" placeholder="🔎 Nombre / código…" value="'+esc(invQ)+'">'+
+    '<select id="fs-invcat"><option value="">Todas las categorías</option>'+S.cats.map(ct=>'<option '+(ct===invCat?'selected':'')+'>'+esc(ct)+'</option>').join('')+'</select>'+
+    '<span style="flex:1"></span>'+
+    '<button class="fs-btn pri" id="fs-pnew">＋ Producto</button>'+
+   '</div>'+
+   '<div style="overflow-x:auto"><table><thead><tr><th>Código</th><th>Producto</th><th>Categoría</th><th class="num">Costo</th><th class="num">Precio</th><th class="num">Stock</th><th>Estado</th><th></th></tr></thead>'+
+   '<tbody id="fs-invbody"></tbody></table></div>'+
+  '</div></div>';
+ const paint=()=>{
+  const q=invQ.trim().toLowerCase();
+  const list=prods.filter(p=>(!invCat||p.cat===invCat)&&(!q||(p.name+' '+(p.code||'')).toLowerCase().includes(q)))
+   .sort((a,b)=>a.name.localeCompare(b.name));
+  $('#fs-invbody').innerHTML=list.map(p=>{
+   const st=p.stock<=0?['r','Agotado']:p.stock<=p.min?['y','Bajo']:['g','OK'];
+   return '<tr><td class="fs-mono">'+esc(p.code||'—')+'</td><td><b>'+esc(p.name)+'</b></td>'+
+    '<td><span class="fs-chip n">'+esc(p.cat)+'</span></td>'+
+    '<td class="num">'+M(p.cost)+'</td><td class="num"><b>'+M(p.price)+'</b></td>'+
+    '<td class="num"><b>'+p.stock+'</b> <span class="fs-mut">/ mín '+p.min+'</span></td>'+
+    '<td><span class="fs-chip '+st[0]+'">'+st[1]+'</span></td>'+
+    '<td style="white-space:nowrap"><button class="fs-btn sm" data-pedit="'+p.id+'">✎</button> '+
+    '<button class="fs-btn sm" data-padj="'+p.id+'">±</button></td></tr>';
+  }).join('')||'<tr><td colspan="8" class="fs-empty">Sin productos</td></tr>';
+ };
+ $('#fs-invq').oninput=e=>{invQ=e.target.value;paint();};
+ $('#fs-invcat').onchange=e=>{invCat=e.target.value;paint();};
+ $('#fs-invbody').onclick=e=>{
+  const ed=e.target.closest('[data-pedit]'),ad=e.target.closest('[data-padj]');
+  if(ed)prodForm(DB.products.find(x=>x.id===ed.dataset.pedit));
+  if(ad)adjForm(DB.products.find(x=>x.id===ad.dataset.padj));
+ };
+ $('#fs-pnew').onclick=()=>prodForm(null);
+ paint();
+}
+function prodForm(p){
+ const isNew=!p;
+ p=p||{code:'',barcode:'',name:'',cat:S.cats[0]||'',cost:0,price:0,stock:0,min:1,movements:[]};
+ modal(isNew?'Nuevo producto':'Editar producto',
+  '<div class="fs-grid2">'+
+   '<label class="fs-f">Nombre *<input id="fs-pfn" value="'+esc(p.name)+'"></label>'+
+   '<label class="fs-f">Categoría<input id="fs-pfc" list="fs-catsdl" value="'+esc(p.cat)+'"><datalist id="fs-catsdl">'+S.cats.map(c=>'<option>'+esc(c)+'</option>').join('')+'</datalist></label>'+
+   '<label class="fs-f">Código / SKU<input id="fs-pfcod" value="'+esc(p.code)+'"></label>'+
+   '<label class="fs-f">Código de barras<input id="fs-pfb" value="'+esc(p.barcode)+'"></label>'+
+   '<label class="fs-f">Costo<input id="fs-pfco" type="text" inputmode="decimal" value="'+p.cost+'"></label>'+
+   '<label class="fs-f">Precio de venta<input id="fs-pfpr" type="text" inputmode="decimal" value="'+p.price+'"></label>'+
+   (isNew?'<label class="fs-f">Stock inicial<input id="fs-pfs" type="number" value="'+p.stock+'"></label>':'')+
+   '<label class="fs-f">Stock mínimo<input id="fs-pfm" type="number" value="'+p.min+'"></label>'+
+  '</div>',
+  '<button class="fs-btn" data-close>Cancelar</button><button class="fs-btn pri" id="fs-pfok">💾 Guardar</button>');
+ $('#fs-pfok').onclick=()=>{
+  const n=$('#fs-pfn').value.trim();if(!n){toast('El nombre es obligatorio','err');return;}
+  const obj={id:isNew?uid():p.id,name:n,cat:$('#fs-pfc').value.trim()||'General',
+   code:$('#fs-pfcod').value.trim(),barcode:$('#fs-pfb').value.trim(),
+   cost:num($('#fs-pfco').value),price:num($('#fs-pfpr').value),
+   stock:isNew?num($('#fs-pfs').value):p.stock,min:num($('#fs-pfm').value),
+   movements:p.movements||[],createdAt:p.createdAt||Date.now()};
+  if(isNew){
+   if(obj.stock>0)obj.movements.push({ts:Date.now(),type:'entrada',qty:obj.stock,reason:'Alta de producto',user:S.user.username});
+   DB.products.push(obj);
+  }else{
+   const i=DB.products.findIndex(x=>x.id===obj.id);if(i>=0)DB.products[i]=obj;
+  }
+  track('products',isNew?'alta':'edicion',n);
+  closeModal();toast('Producto guardado ✔');renderInv();
+ };
+}
+function adjForm(p){
+ modal('Ajuste de inventario — '+esc(p.name),
+  '<p class="fs-mut" style="margin-bottom:12px">Stock actual: <b class="fs-mono" style="color:var(--fs-amber2)">'+p.stock+'</b> u.</p>'+
+  '<div class="fs-grid2">'+
+   '<label class="fs-f">Tipo<select id="fs-ajt"><option value="entrada">➕ Entrada</option><option value="salida">➖ Salida</option></select></label>'+
+   '<label class="fs-f">Cantidad<input id="fs-ajq" type="number" min="1" value="1"></label>'+
+  '</div>'+
+  '<label class="fs-f" style="margin-top:12px">Motivo<select id="fs-ajr"><option>Compra manual</option><option>Devolución</option><option>Corrección de inventario</option><option>Merma / daño</option><option>Otro</option></select></label>',
+  '<button class="fs-btn" data-close>Cancelar</button><button class="fs-btn pri" id="fs-ajok">Aplicar ajuste</button>');
+ $('#fs-ajok').onclick=()=>{
+  const q=num($('#fs-ajq').value);const t=$('#fs-ajt').value;
+  if(q<=0){toast('Cantidad inválida','err');return;}
+  if(t==='salida'&&q>p.stock){toast('No puedes sacar más que el stock actual','err');return;}
+  p.stock+=t==='entrada'?q:-q;
+  p.movements.push({ts:Date.now(),type:t,qty:q,reason:$('#fs-ajr').value,user:S.user.username});
+  track('products','ajuste',p.name+' '+t+' '+q);
+  closeModal();toast('Ajuste aplicado — nuevo stock: <b>'+p.stock+'</b>');renderInv();
+ };
+}
+
+/* ============ AJUSTE DE PRECIOS ============ */
+let selP=new Set(),priceQ='';
+function renderPrices(){
+ const prods=[...DB.products].sort((a,b)=>a.name.localeCompare(b.name));
+ S.cats=[...new Set(prods.map(p=>p.cat))];
+ $('#fs-view').innerHTML='<div class="fs-anim fs-grid2">'+
+  '<div class="fs-card"><h4 style="letter-spacing:1px;font-size:11px;text-transform:uppercase;color:var(--fs-mut);margin-bottom:10px">① Selecciona productos</h4>'+
+   '<div class="fs-toolbar" style="margin-bottom:8px">'+
+    '<input type="search" id="fs-prq" placeholder="🔎 Filtrar…" value="'+esc(priceQ)+'" style="flex:1">'+
+    '<button class="fs-btn sm" id="fs-prall">✔ Todos</button><button class="fs-btn sm red" id="fs-prclear">✕ Limpiar</button></div>'+
+   '<div style="max-height:340px;overflow-y:auto;border:1px solid var(--fs-line);border-radius:8px"><table><thead><tr><th></th><th>Producto</th><th class="num">Precio</th></tr></thead><tbody id="fs-prlist"></tbody></table></div>'+
+   '<p style="margin-top:8px;font-size:12px" class="fs-mut">Seleccionados: <b id="fs-prcount" style="color:var(--fs-amber2)">0</b></p>'+
+  '</div>'+
+  '<div class="fs-card"><h4 style="letter-spacing:1px;font-size:11px;text-transform:uppercase;color:var(--fs-mut);margin-bottom:10px">② Configura el ajuste</h4>'+
+   '<div class="fs-grid2">'+
+    '<label class="fs-f">Modo<select id="fs-prmode"><option value="pct">% de aumento</option><option value="pctneg">% de descuento</option><option value="amt">Monto fijo</option><option value="margin">Margen sobre costo (%)</option></select></label>'+
+    '<label class="fs-f">Valor<input id="fs-prval" type="text" inputmode="decimal" value="10"></label>'+
+    '<label class="fs-f">Redondeo<select id="fs-prround"><option value="0">Sin redondeo</option><option value="0.05" selected>± 0.05</option><option value="0.10">± 0.10</option><option value="0.50">± 0.50</option><option value="1">Entero</option></select></label>'+
+   '</div>'+
+   '<div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>Producto</th><th class="num">Actual</th><th class="num">Nuevo</th><th class="num">Δ%</th></tr></thead><tbody id="fs-prprev"></tbody></table></div>'+
+   '<button class="fs-btn pri big" id="fs-prapply" style="width:100%;justify-content:center;margin-top:14px">⚡ Aplicar ajuste</button>'+
+  '</div></div>';
+ const paintList=()=>{
+  const q=priceQ.toLowerCase();
+  const list=prods.filter(p=>!q||(p.name+' '+(p.code||'')).toLowerCase().includes(q));
+  $('#fs-prlist').innerHTML=list.map(p=>'<tr><td><input type="checkbox" data-pk="'+p.id+'" '+(selP.has(p.id)?'checked':'')+' style="width:auto"></td>'+
+   '<td><b>'+esc(p.name)+'</b></td><td class="num">'+M(p.price)+'</td></tr>').join('');
+  $$('#fs-prlist input').forEach(cb=>cb.onchange=()=>{
+   if(cb.checked)selP.add(cb.dataset.pk);else selP.delete(cb.dataset.pk);
+   paintPrev();$('#fs-prcount').textContent=selP.size;});
+ };
+ const newPrice=p=>{
+  const v=num($('#fs-prval').value);const m=$('#fs-prmode').value;let np;
+  if(m==='pct')np=p.price*(1+v/100);
+  else if(m==='pctneg')np=p.price*(1-v/100);
+  else if(m==='amt')np=p.price+v;
+  else np=p.cost*(1+v/100);
+  return roundTo(Math.max(0,np),$('#fs-prround').value);
+ };
+ const paintPrev=()=>{
+  const rows=prods.filter(p=>selP.has(p.id)).slice(0,8);
+  $('#fs-prprev').innerHTML=rows.map(p=>{
+   const np=newPrice(p);const d=p.price?((np-p.price)/p.price*100):0;
+   return '<tr><td>'+esc(p.name)+'</td><td class="num">'+M(p.price)+'</td>'+
+    '<td class="num"><b style="color:var(--fs-amber2)">'+M(np)+'</b></td>'+
+    '<td class="num" style="color:'+(d>=0?'var(--fs-green)':'var(--fs-red)')+'">'+(d>=0?'+':'')+d.toFixed(1)+'%</td></tr>';
+  }).join('')||'<tr><td colspan="4" class="fs-empty">Selecciona productos…</td></tr>';
+ };
+ $('#fs-prq').oninput=e=>{priceQ=e.target.value;paintList();};
+ $('#fs-prall').onclick=()=>{prods.forEach(p=>selP.add(p.id));paintList();paintPrev();$('#fs-prcount').textContent=selP.size;};
+ $('#fs-prclear').onclick=()=>{selP.clear();paintList();paintPrev();$('#fs-prcount').textContent=0;};
+ ['fs-prmode','fs-prval','fs-prround'].forEach(id=>$('#'+id).addEventListener('input',paintPrev));
+ $('#fs-prapply').onclick=()=>{
+  if(!selP.size){toast('No hay productos seleccionados','err');return;}
+  const targets=prods.filter(p=>selP.has(p.id));
+  const ups=targets.map(p=>({p,np:newPrice(p)}));
+  modal('⚡ Confirmar ajuste','<p>Se actualizarán <b>'+targets.length+'</b> productos.</p>',
+   '<button class="fs-btn" data-close>Cancelar</button><button class="fs-btn pri" id="fs-prok">Aplicar</button>');
+  $('#fs-prok').onclick=()=>{
+   ups.forEach(x=>{x.p.price=x.np;});
+   track('products','ajuste-precios',targets.length+' productos');
+   closeModal();toast('✅ Precios actualizados: '+targets.length+' productos');
+   selP.clear();renderPrices();
+  };
+ };
+ paintList();paintPrev();
+}
+
+/* ============ CALCULADORA ============ */
+function renderCalc(){
+ const prods=[...DB.products].sort((a,b)=>a.name.localeCompare(b.name));
+ $('#fs-view').innerHTML='<div class="fs-anim fs-grid2">'+
+  '<div class="fs-card"><h4 style="letter-spacing:1px;font-size:11px;text-transform:uppercase;color:var(--fs-mut);margin-bottom:12px">🧮 Calculadora de precio</h4>'+
+   '<label class="fs-f">Producto (opcional)<select id="fs-ccprod"><option value="">— Manual —</option>'+
+    prods.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('')+'</select></label>'+
+   '<div class="fs-grid2" style="margin-top:12px">'+
+    '<label class="fs-f">Costo<input id="fs-cccost" type="text" inputmode="decimal" value="10"></label>'+
+    '<label class="fs-f">Gastos %<input id="fs-ccg" type="text" inputmode="decimal" value="10"></label>'+
+    '<label class="fs-f">Margen %<input id="fs-ccm" type="text" inputmode="decimal" value="35"></label>'+
+    '<label class="fs-f">Redondeo<select id="fs-ccround"><option value="0">Sin redondeo</option><option value="0.10" selected>± 0.10</option><option value="0.50">± 0.50</option><option value="1">Entero</option></select></label>'+
+   '</div>'+
+   '<button class="fs-btn pri big" id="fs-ccapply" style="width:100%;justify-content:center;margin-top:16px;display:none">💾 Aplicar precio</button>'+
+  '</div>'+
+  '<div class="fs-card"><h4 style="letter-spacing:1px;font-size:11px;text-transform:uppercase;color:var(--fs-mut);margin-bottom:12px">Resultado</h4><div id="fs-ccout"></div></div></div>';
+ const calc=()=>{
+  const cost=num($('#fs-cccost').value),g=num($('#fs-ccg').value),m=num($('#fs-ccm').value);
+  const costT=cost*(1+g/100);
+  const base=costT*(1+m/100);
+  const fin=base*(1+DB.cfg.iva/100);
+  const price=roundTo(fin,$('#fs-ccround').value);
+  $('#fs-ccout').innerHTML=
+   '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--fs-line);font-size:13px"><span class="fs-mut">Costo + gastos ('+g+'%)</span><b class="fs-mono">'+M(costT)+'</b></div>'+
+   '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--fs-line);font-size:13px"><span class="fs-mut">+ Margen '+m+'%</span><b class="fs-mono">'+M(base)+'</b></div>'+
+   '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--fs-line);font-size:13px"><span class="fs-mut">+ IVA '+DB.cfg.iva+'%</span><b class="fs-mono">'+M(fin)+'</b></div>'+
+   '<div style="margin-top:16px;text-align:center;background:linear-gradient(135deg,#2a2410,#20242b);border:1px solid var(--fs-amber);border-radius:11px;padding:16px">'+
+    '<div style="font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--fs-mut)">Precio sugerido</div>'+
+    '<div style="font-family:\'Bebas Neue\',Impact,sans-serif;font-size:46px;color:var(--fs-amber2)">'+M(price)+'</div></div>';
+  $('#fs-ccapply').style.display=$('#fs-ccprod').value?'inline-flex':'none';
+  $('#fs-ccapply').dataset.price=price;
+ };
+ $('#fs-ccprod').onchange=()=>{const p=DB.products.find(x=>x.id===$('#fs-ccprod').value);if(p)$('#fs-cccost').value=p.cost;calc();};
+ ['fs-cccost','fs-ccg','fs-ccm','fs-ccround'].forEach(id=>$('#'+id).addEventListener('input',calc));
+ $('#fs-ccapply').onclick=()=>{
+  const p=DB.products.find(x=>x.id===$('#fs-ccprod').value);if(!p)return;
+  const np=+$('#fs-ccapply').dataset.price;p.price=np;
+  track('products','precio-calc',p.name+' → '+M(np));
+  toast('✅ Precio de <b>'+esc(p.name)+'</b> actualizado a '+M(np));
+ };
+ calc();
+}
+
+/* ============ CATÁLOGO ============ */
+let catQ='',catCat='';
+function renderCat(){
+ const prods=[...DB.products].sort((a,b)=>a.name.localeCompare(b.name));
+ S.cats=[...new Set(prods.map(p=>p.cat))];
+ $('#fs-view').innerHTML='<div class="fs-anim">'+
+  '<div class="fs-toolbar"><input type="search" id="fs-catq" placeholder="🔎 Buscar por nombre o código…" value="'+esc(catQ)+'">'+
+   '<span class="fs-mut" style="font-size:12px">'+prods.length+' referencias</span></div>'+
+  '<div class="fs-chips" id="fs-catchips"><button class="'+(!catCat?'on':'')+'" data-c="">Todas</button>'+
+   S.cats.map(c=>'<button class="'+(c===catCat?'on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'+
+  '<div class="fs-pgrid" id="fs-catgrid" style="height:auto"></div></div>';
+ const paint=()=>{
+  const q=catQ.toLowerCase();
+  $('#fs-catgrid').innerHTML=prods.filter(p=>(!catCat||p.cat===catCat)&&
+   (!q||(p.name+' '+(p.code||'')).toLowerCase().includes(q))).map(p=>{
+   const st=p.stock<=0?'r':p.stock<=p.min?'y':'g';
+   return '<div class="fs-pcard" data-cp="'+p.id+'"><span class="fs-st fs-chip '+st+'">'+p.stock+' u.</span>'+
+    '<div class="fs-nm">'+esc(p.name)+'</div><div class="fs-cd">'+esc(p.code||'—')+' · '+esc(p.cat)+'</div>'+
+    '<div class="fs-pr">'+M(p.price)+'</div></div>';
+  }).join('')||'<p class="fs-empty">Sin resultados…</p>';
+ };
+ $('#fs-catq').oninput=e=>{catQ=e.target.value;paint();};
+ $('#fs-catchips').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;
+  catCat=b.dataset.c;$$('#fs-catchips button').forEach(x=>x.classList.remove('on'));b.classList.add('on');paint();};
+ $('#fs-catgrid').onclick=e=>{const c=e.target.closest('[data-cp]');if(!c)return;
+  const p=DB.products.find(x=>x.id===c.dataset.cp);
+  modal('📦 '+esc(p.name),
+   '<div class="fs-grid3" style="text-align:center">'+
+    '<div class="fs-card fs-kpi"><span class="fs-lbl">Precio</span><span class="fs-val" style="color:var(--fs-amber2)">'+M(p.price)+'</span></div>'+
+    '<div class="fs-card fs-kpi"><span class="fs-lbl">Costo</span><span class="fs-val">'+M(p.cost)+'</span></div>'+
+    '<div class="fs-card fs-kpi"><span class="fs-lbl">Margen</span><span class="fs-val" style="color:var(--fs-green)">'+(p.cost?Math.round((p.price-p.cost)/p.cost*100):0)+'%</span></div>'+
+   '</div>'+
+   '<table style="margin-top:14px;font-size:12.5px">'+
+    '<tr><td class="fs-mut">Código</td><td class="fs-mono">'+esc(p.code||'—')+'</td><td class="fs-mut">Stock</td><td><b>'+p.stock+'</b></td></tr>'+
+    '<tr><td class="fs-mut">Categoría</td><td>'+esc(p.cat)+'</td><td class="fs-mut">Mínimo</td><td>'+p.min+'</td></tr>'+
+   '</table>',
+   '<button class="fs-btn" data-close>Cerrar</button><button class="fs-btn pri" id="fs-cded">✎ Editar</button>');
+  $('#fs-cded').onclick=()=>{closeModal();renderInv();};
+  paint();
+ }
+ paint();
+}
+
+/* ============ CLIENTES ============ */
+function renderCli(){
+ const custs=DB.customers;
+ $('#fs-view').innerHTML='<div class="fs-anim"><div class="fs-card">'+
+  '<div class="fs-toolbar"><input type="search" id="fs-cliq" placeholder="🔎 Nombre / documento…" style="flex:1">'+
+   '<button class="fs-btn pri" id="fs-clinew">＋ Cliente</button></div>'+
+  '<div style="overflow-x:auto"><table><thead><tr><th>Cliente</th><th>Documento</th><th>Teléfono</th><th class="num">Desc.%</th><th class="num">Compras</th><th class="num">Total</th><th class="num">Deuda</th><th></th></tr></thead>'+
+  '<tbody id="fs-clibody"></tbody></table></div></div></div>';
+ const paint=()=>{
+  const q=($('#fs-cliq').value||'').toLowerCase();
+  $('#fs-clibody').innerHTML=custs.filter(c=>!q||(c.name+' '+(c.doc||'')+' '+(c.phone||'')).toLowerCase().includes(q)).map(c=>{
+   const cs=DB.sales.filter(s=>s.customerId===c.id);
+   const debt=DB.debts.filter(d=>d.customerId===c.id).reduce((a,d)=>a+Math.max(0,d.total-d.paid),0);
+   return '<tr><td><b>'+esc(c.name)+'</b>'+(c.notes?'<div style="font-size:11px;color:var(--fs-dim)">📝 '+esc(c.notes)+'</div>':'')+'</td>'+
+    '<td class="fs-mono" style="font-size:12px">'+esc(c.doc||'—')+'</td><td>'+esc(c.phone||'—')+'</td>'+
+    '<td class="num">'+(c.disc?'<span class="fs-chip y">'+c.disc+'%</span>':'—')+'</td>'+
+    '<td class="num">'+cs.length+'</td><td class="num"><b>'+M(cs.reduce((a,s)=>a+s.total,0))+'</b></td>'+
+    '<td class="num">'+(debt>0?'<b style="color:var(--fs-red)">'+M(debt)+'</b>':'—')+'</td>'+
+    '<td><button class="fs-btn sm" data-ce="'+c.id+'">✎</button></td></tr>';
+  }).join('')||'<tr><td colspan="8" class="fs-empty">Sin clientes</td></tr>';
+ };
+ $('#fs-cliq').oninput=paint;
+ $('#fs-clibody').onclick=e=>{const ed=e.target.closest('[data-ce]');if(ed)cliForm(custs.find(x=>x.id===ed.dataset.ce));};
+ $('#fs-clinew').onclick=()=>cliForm(null);
+ paint();
+}
+function cliForm(c){
+ const isNew=!c;c=c||{name:'',doc:'',phone:'',email:'',disc:0,notes:''};
+ modal(isNew?'Nuevo cliente':'Editar cliente',
+  '<div class="fs-grid2">'+
+   '<label class="fs-f">Nombre *<input id="fs-cfn" value="'+esc(c.name)+'"></label>'+
+   '<label class="fs-f">Documento<input id="fs-cfd" value="'+esc(c.doc)+'"></label>'+
+   '<label class="fs-f">Teléfono<input id="fs-cfp" value="'+esc(c.phone)+'"></label>'+
+   '<label class="fs-f">Email<input id="fs-cfe" value="'+esc(c.email)+'"></label>'+
+   '<label class="fs-f">Descuento %<input id="fs-cfdisc" type="number" value="'+(c.disc||0)+'"></label>'+
+   '<label class="fs-f">Notas<input id="fs-cfnotes" value="'+esc(c.notes||'')+'"></label>'+
+  '</div>',
+  '<button class="fs-btn" data-close>Cancelar</button><button class="fs-btn pri" id="fs-cfok">💾 Guardar</button>');
+ $('#fs-cfok').onclick=()=>{
+  const n=$('#fs-cfn').value.trim();if(!n){toast('Nombre obligatorio','err');return;}
+  const obj={id:isNew?uid():c.id,name:n,doc:$('#fs-cfd').value.trim(),phone:$('#fs-cfp').value.trim(),
+   email:$('#fs-cfe').value.trim(),disc:num($('#fs-cfdisc').value),notes:$('#fs-cfnotes').value.trim()};
+  if(isNew)DB.customers.push(obj);
+  else{const i=DB.customers.findIndex(x=>x.id===obj.id);if(i>=0)DB.customers[i]=obj;}
+  track('customers',isNew?'alta':'edicion',n);
+  closeModal();toast('Cliente guardado ✔');renderCli();
+ };
+}
+
+/* ============ FIADO / CxC ============ */
+function renderFiado(){
+ const debts=DB.debts;
+ const totalDebt=debts.reduce((a,d)=>a+Math.max(0,d.total-d.paid),0);
+ $('#fs-view').innerHTML='<div class="fs-anim">'+
+  '<div class="fs-grid3" style="margin-bottom:14px">'+
+   '<div class="fs-card fs-kpi"><span class="fs-lbl">Cuentas abiertas</span><span class="fs-val">'+debts.filter(d=>d.total-d.paid>0).length+'</span></div>'+
+   '<div class="fs-card fs-kpi"><span class="fs-lbl">Total por cobrar</span><span class="fs-val" style="color:var(--fs-red)">'+M(totalDebt)+'</span></div>'+
+   '<div class="fs-card fs-kpi"><span class="fs-lbl">Cobrado (abonos)</span><span class="fs-val" style="color:var(--fs-green)">'+M(debts.reduce((a,d)=>a+d.paid,0))+'</span></div>'+
+  '</div>'+
+  '<div class="fs-card"><div style="overflow-x:auto"><table>'+
+  '<thead><tr><th>Cliente</th><th>Venta</th><th>Fecha</th><th class="num">Total</th><th class="num">Abonado</th><th class="num">Saldo</th><th></th></tr></thead>'+
+  '<tbody>'+ (debts.map(d=>{
+   const saldo=Math.max(0,d.total-d.paid);
+   return '<tr><td><b>'+esc(d.customerName)+'</b></td><td class="fs-mono">'+esc(d.saleRef)+'</td>'+
+    '<td class="fs-mono" style="font-size:11px">'+fD(d.ts)+'</td><td class="num">'+M(d.total)+'</td>'+
+    '<td class="num" style="color:var(--fs-green)">'+M(d.paid)+'</td>'+
+    '<td class="num"><b style="color:'+(saldo>0?'var(--fs-red)':'var(--fs-green)')+'">'+M(saldo)+'</b></td>'+
+    '<td>'+(saldo>0?'<button class="fs-btn sm" data-abono="'+d.id+'">💵 Abonar</button>':'<span class="fs-chip g">Pagado</span>')+'</td></tr>';
+  }).join('')||'<tr><td colspan="7" class="fs-empty">Sin cuentas por cobrar</td></tr>') +
+  '</tbody></table></div></div></div>';
+ $('#fs-view').onclick=e=>{
+  const b=e.target.closest('[data-abono]');if(!b)return;
+  const d=DB.debts.find(x=>x.id===b.dataset.abono);if(!d)return;
+  const saldo=d.total-d.paid;
+  modal('💵 Registrar abono — '+esc(d.customerName),
+   '<p class="fs-mut" style="margin-bottom:10px">Saldo pendiente: <b style="color:var(--fs-amber2)">'+M(saldo)+'</b></p>'+
+   '<label class="fs-f">Monto del abono<input id="fs-abm" type="text" inputmode="decimal" value="'+saldo.toFixed(2)+'"></label>',
+   '<button class="fs-btn" data-close>Cancelar</button><button class="fs-btn pri" id="fs-abok">Registrar abono</button>');
+  $('#fs-abok').onclick=()=>{
+   const amt=num($('#fs-abm').value);
+   if(amt<=0){toast('Monto inválido','err');return;}
+   const real=Math.min(amt,saldo);
+   d.paid+=real;d.abonos.push({ts:Date.now(),amount:real,user:S.user.username});
+   DB.cashMov.push({id:uid(),ts:Date.now(),type:'ingreso',concept:'Abono '+d.saleRef+' - '+d.customerName,
+    method:'caja',amount:real,ref:d.id,user:S.user.username});
+   track('debts','abono',d.customerName+' '+M(real));
+   closeModal();toast('Abono registrado: '+M(real));renderFiado();
+  };
+ };
+}
+
+/* ============ CAJA ============ */
+function renderCash(){
+ const movs=[...DB.cashMov].sort((a,b)=>b.ts-a.ts).slice(0,40);
+ const ing=DB.cashMov.filter(m=>m.type==='ingreso').reduce((a,m)=>a+m.amount,0);
+ const eg=DB.cashMov.filter(m=>m.type==='egreso').reduce((a,m)=>a+m.amount,0);
+ $('#fs-view').innerHTML='<div class="fs-anim">'+
+  '<div class="fs-grid3" style="margin-bottom:14px">'+
+   '<div class="fs-card fs-kpi"><span class="fs-lbl">Ingresos</span><span class="fs-val" style="color:var(--fs-green)">'+M(ing)+'</span></div>'+
+   '<div class="fs-card fs-kpi"><span class="fs-lbl">Egresos</span><span class="fs-val" style="color:var(--fs-red)">'+M(eg)+'</span></div>'+
+   '<div class="fs-card fs-kpi"><span class="fs-lbl">Saldo</span><span class="fs-val" style="color:var(--fs-amber2)">'+M(ing-eg)+'</span></div>'+
+  '</div>'+
+  '<div class="fs-card"><div class="fs-toolbar">'+
+   '<b style="font-size:13px">Últimos movimientos</b><span style="flex:1"></span>'+
+   '<button class="fs-btn sm" id="fs-egreso">➖ Registrar egreso</button></div>'+
+   '<div style="overflow-x:auto"><table><thead><tr><th>Fecha</th><th>Concepto</th><th>Medio</th><th class="num">Monto</th><th>Usuario</th></tr></thead>'+
+   '<tbody>'+(movs.map(m=>'<tr><td class="fs-mono" style="font-size:11px">'+fDT(m.ts)+'</td>'+
+    '<td>'+esc(m.concept)+'</td><td><span class="fs-chip '+(m.method==='caja'?'y':'b')+'">'+esc(m.method)+'</span></td>'+
+    '<td class="num" style="color:'+(m.type==='ingreso'?'var(--fs-green)':'var(--fs-red)')+'"><b>'+(m.type==='ingreso'?'+':'−')+M(m.amount)+'</b></td>'+
+    '<td class="fs-mut">'+esc(m.user)+'</td></tr>').join('')||'<tr><td colspan="5" class="fs-empty">Sin movimientos</td></tr>')+
+   '</tbody></table></div></div></div>';
+ $('#fs-egreso').onclick=()=>{
+  modal('➖ Registrar egreso',
+   '<label class="fs-f">Concepto<input id="fs-egc" placeholder="Ej: Pago de servicios"></label>'+
+   '<label class="fs-f" style="margin-top:10px">Monto<input id="fs-egm" type="text" inputmode="decimal" value="0"></label>',
+   '<button class="fs-btn" data-close>Cancelar</button><button class="fs-btn pri" id="fs-egok">Registrar</button>');
+  $('#fs-egok').onclick=()=>{
+   const amt=num($('#fs-egm').value),c=$('#fs-egc').value.trim()||'Egreso';
+   if(amt<=0){toast('Monto inválido','err');return;}
+   DB.cashMov.push({id:uid(),ts:Date.now(),type:'egreso',concept:c,method:'caja',amount:amt,user:S.user.username});
+   track('cashMov','egreso',c+' '+M(amt));
+   closeModal();toast('Egreso registrado');renderCash();
+  };
+ };
+}
+
+/* ============ REPORTES ============ */
+function renderRep(){
+ const sales=DB.sales;
+ const today=sales.filter(s=>isToday(s.ts));
+ const week=sales.filter(s=>s.ts>Date.now()-7*864e5);
+ const totalToday=today.reduce((a,s)=>a+s.total,0);
+ const totalWeek=week.reduce((a,s)=>a+s.total,0);
+ // top productos
+ const byProd={};
+ sales.forEach(s=>s.items.forEach(i=>{
+  byProd[i.name]=byProd[i.name]||{qty:0,rev:0};
+  byProd[i.name].qty+=i.qty;byProd[i.name].rev+=i.qty*i.price;
+ }));
+ const top=Object.entries(byProd).sort((a,b)=>b[1].rev-a[1].rev).slice(0,8);
+ const maxRev=top.length?top[0][1].rev:1;
+ // ventas por método
+ const byMethod={};
+ sales.forEach(s=>{byMethod[s.method]=byMethod[s.method]||{n:0,t:0};
+  byMethod[s.method].n++;byMethod[s.method].t+=s.total;});
+ $('#fs-view').innerHTML='<div class="fs-anim">'+
+  '<div class="fs-grid4" style="margin-bottom:14px">'+
+   '<div class="fs-card fs-kpi"><span class="fs-lbl">Ventas hoy</span><span class="fs-val" style="color:var(--fs-amber2)">'+M(totalToday)+'</span><span class="fs-mut" style="font-size:11px">'+today.length+' tickets</span></div>'+
+   '<div class="fs-card fs-kpi"><span class="fs-lbl">Últimos 7 días</span><span class="fs-val">'+M(totalWeek)+'</span></div>'+
+   '<div class="fs-card fs-kpi"><span class="fs-lbl">Ticket promedio</span><span class="fs-val">'+M(sales.length?totalWeek/week.length:0)+'</span></div>'+
+   '<div class="fs-card fs-kpi"><span class="fs-lbl">Total histórico</span><span class="fs-val" style="color:var(--fs-green)">'+M(sales.reduce((a,s)=>a+s.total,0))+'</span></div>'+
+  '</div>'+
+  '<div class="fs-grid2">'+
+   '<div class="fs-card"><h4 style="letter-spacing:1px;font-size:11px;text-transform:uppercase;color:var(--fs-mut);margin-bottom:12px">🏆 Top productos por ingreso</h4>'+
+    (top.map(([name,v])=>'<div style="margin-bottom:10px">'+
+     '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:3px"><span>'+esc(name)+'</span><b class="fs-mono">'+M(v.rev)+' <span class="fs-mut" style="font-weight:400">('+v.qty+' u.)</span></b></div>'+
+     '<div style="height:6px;background:#2b323c;border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(4,v.rev/maxRev*100)+'%;background:linear-gradient(90deg,var(--fs-amber),var(--fs-amber2));border-radius:4px"></i></div></div>').join('')
+     ||'<p class="fs-empty">Sin datos</p>')+
+   '</div>'+
+   '<div class="fs-card"><h4 style="letter-spacing:1px;font-size:11px;text-transform:uppercase;color:var(--fs-mut);margin-bottom:12px">💳 Ventas por medio de pago</h4>'+
+    '<table><thead><tr><th>Método</th><th class="num">Tickets</th><th class="num">Total</th></tr></thead><tbody>'+
+    Object.entries(byMethod).sort((a,b)=>b[1].t-a[1].t).map(([m,v])=>
+     '<tr><td><span class="fs-chip '+(m==='efectivo'?'g':m==='fiado'?'y':'b')+'">'+m+'</span></td>'+
+     '<td class="num">'+v.n+'</td><td class="num"><b>'+M(v.t)+'</b></td></tr>').join('')+
+    '</tbody></table></div>'+
+  '</div></div>';
+}
+
+/* ============ ETIQUETAS ============ */
+let lblProd='',lblQty=12;
+function renderLab(){
+ const prods=[...DB.products].sort((a,b)=>a.name.localeCompare(b.name));
+ if(!lblProd&&prods.length)lblProd=prods[0].id;
+ $('#fs-view').innerHTML='<div class="fs-anim fs-grid2">'+
+  '<div class="fs-card"><h4 style="letter-spacing:1px;font-size:11px;text-transform:uppercase;color:var(--fs-mut);margin-bottom:12px">🏷 Generador de etiquetas</h4>'+
+   '<label class="fs-f">Producto<select id="fs-lblprod">'+
+    prods.map(p=>'<option value="'+p.id+'" '+(p.id===lblProd?'selected':'')+'>'+esc(p.name)+' · '+M(p.price)+'</option>').join('')+'</select></label>'+
+   '<label class="fs-f" style="margin-top:10px">Cantidad de etiquetas<input id="fs-lblqty" type="number" min="1" max="60" value="'+lblQty+'"></label>'+
+   '<button class="fs-btn pri big" id="fs-lblprint" style="width:100%;justify-content:center;margin-top:14px">🖨 Imprimir etiquetas</button>'+
+  '</div>'+
+  '<div class="fs-card"><h4 style="letter-spacing:1px;font-size:11px;text-transform:uppercase;color:var(--fs-mut);margin-bottom:12px">Vista previa</h4>'+
+   '<div id="fs-lblprev" style="display:flex;flex-wrap:wrap;gap:8px"></div></div></div>';
+ const paint=()=>{
+  const p=DB.products.find(x=>x.id===$('#fs-lblprod').value);if(!p)return;
+  const n=Math.min(12,num($('#fs-lblqty').value)||1);
+  $('#fs-lblprev').innerHTML=Array.from({length:n},()=>
+   '<div style="border:1px solid var(--fs-line);border-radius:6px;padding:7px 9px;width:140px;background:#fff;color:#111;text-align:center">'+
+    '<div style="font-size:9.5px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">'+esc(p.name)+'</div>'+
+    '<div style="font-family:monospace;font-weight:800;font-size:12px;margin:2px 0">'+M(p.price)+'</div>'+
+    '<div style="font-family:monospace;font-size:9px;color:#555">'+esc(p.code||p.barcode||'')+'</div></div>').join('');
+ };
+ $('#fs-lblprod').onchange=()=>{lblProd=$('#fs-lblprod').value;paint();};
+ $('#fs-lblqty').oninput=()=>{lblQty=num($('#fs-lblqty').value);paint();};
+ $('#fs-lblprint').onclick=()=>{
+  const p=DB.products.find(x=>x.id===$('#fs-lblprod').value);if(!p)return;
+  const n=Math.max(1,Math.min(60,num($('#fs-lblqty').value)||1));
+  const html='<div style="display:flex;flex-wrap:wrap;gap:6px;font-family:Arial,sans-serif">'+
+   Array.from({length:n},()=>'<div style="border:1px solid #999;border-radius:4px;padding:6px;width:150px;text-align:center">'+
+    '<div style="font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(p.name)+'</div>'+
+    '<div style="font-family:monospace;font-size:14px;font-weight:800;margin:2px 0">'+M(p.price)+'</div>'+
+    '<div style="font-family:monospace;font-size:9px">'+esc(p.code||'')+'</div></div>').join('')+'</div>';
+  const w=window.open('','_blank','width=700,height=600');
+  if(!w){toast('Permite ventanas emergentes','err');return;}
+  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Etiquetas</title></head><body style="padding:12px">'+html+'</body></html>');
+  w.document.close();w.focus();setTimeout(()=>{try{w.print();}catch(e){}},300);
+ };
+ paint();
+}
+
+/* ============ SINCRONIZACIÓN / RESPALDO ============ */
+function renderSync(){
+ $('#fs-view').innerHTML='<div class="fs-anim fs-grid2">'+
+  '<div class="fs-card"><h4 style="letter-spacing:1px;font-size:11px;text-transform:uppercase;color:var(--fs-mut);margin-bottom:12px">☁ Sincronización</h4>'+
+   '<p class="fs-mut" style="font-size:13px;line-height:1.6">En la versión real, FerreySys guarda todo en <b>IndexedDB</b> y sincroniza las operaciones cuando vuelve la conexión. En esta demo las operaciones se muestran en la <b>cola de sincronización</b>.</p>'+
+   '<div style="margin-top:12px;background:#181c22;border:1px dashed var(--fs-line2);border-radius:9px;padding:12px;font-size:12.5px">'+
+    'Operaciones en cola: <b id="fs-qcount" style="color:var(--fs-amber2)">'+DB.outbox.length+'</b></div>'+
+   '<button class="fs-btn pri" id="fs-syncnow" style="margin-top:14px">⇅ Sincronizar ahora</button>'+
+  '</div>'+
+  '<div class="fs-card"><h4 style="letter-spacing:1px;font-size:11px;text-transform:uppercase;color:var(--fs-mut);margin-bottom:12px">💾 Respaldo</h4>'+
+   '<p class="fs-mut" style="font-size:13px;line-height:1.6">Descarga un JSON con todos los datos de esta demo.</p>'+
+   '<button class="fs-btn" id="fs-backup" style="margin-top:14px">⬇ Descargar respaldo JSON</button>'+
+   '<div id="fs-qlist" style="margin-top:14px;font-size:12px"></div>'+
+  '</div></div>';
+ $('#fs-syncnow').onclick=()=>{
+  if(!navigator.onLine){toast('Sin conexión — la cola queda local','inf');return;}
+  const n=DB.outbox.length;
+  if(!n){toast('Todo está sincronizado ✔');return;}
+  DB.outbox=[];updateBadge();toast('☁ Sincronización completada ('+n+' operaciones)');renderSync();
+ };
+ $('#fs-backup').onclick=()=>{
+  const blob=new Blob([JSON.stringify({meta:{app:'FerreySys DEMO',ts:new Date().toISOString()},data:DB},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='ferreysys-demo-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);
+  toast('💾 Respaldo demo descargado');
+ };
+ const q=$('#fs-qlist');
+ if(q)q.innerHTML=DB.outbox.slice(-10).reverse().map(o=>
+  '<div style="padding:5px 0;border-bottom:1px solid #272d36;display:flex;justify-content:space-between;gap:10px">'+
+  '<span>'+esc(o.txt)+'</span><span class="fs-mut">'+fDT(o.ts)+'</span></div>').join('')||'';
+}
+
+/* ---------- Render map ---------- */
+const RENDER={pos:renderPOS,inv:renderInv,prices:renderPrices,calc:renderCalc,
+  cat:renderCat,cli:renderCli,fiado:renderFiado,cash:renderCash,rep:renderRep,
+  lab:renderLab,sync:renderSync};
+
+/* ---------- Init ---------- */
+seed();
+renderLogin();
+})();
+</script>
